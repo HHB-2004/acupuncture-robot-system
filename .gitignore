@@ -48,12 +48,15 @@ ATI_RAINS_DATA.txt
 # Raw data, archives, videos, and external model weights
 dataset/**
 !dataset/README.md
+algorithms/skill_learning/dataset/**
+!algorithms/skill_learning/dataset/README.md
 *.rar
 *.zip
 *.7z
 *.mp4
 *.avi
 *.mov
+!docs/demos/*.mp4
 *.dat
 *.onnx
 *.pt
