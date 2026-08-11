@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/models">
+        <file alias="PBPX.csv">models/PBPX.csv</file>
+        <file alias="TCBF.csv">models/TCBF.csv</file>
+        <file alias="TCXF.csv">models/TCXF.csv</file>
+    </qresource>
+</RCC>

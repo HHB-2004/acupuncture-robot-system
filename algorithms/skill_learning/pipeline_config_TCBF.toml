@@ -1,0 +1,54 @@
+[project]
+technique_code = "TCBF"
+technique_name = "提插补法"
+data_root = "dataset/TCBF"
+output_root = "outputs/TCBF"
+
+[data]
+prior_dir = "01prior"
+calibration_dir = "02qualified"
+test_dir = "03test"
+# 沿用当前项目约定：不剔除跨集合重复轨迹，仅做审计和标记。
+exclude_cross_split_duplicates = false
+
+[representation]
+# 不使用轨迹编码器；51点中首尾固定为0，中间49点直接作为模型权重。
+mode = "direct_points"
+resample_points = 51
+renormalize_amplitude = true
+anchor_endpoints_zero = true
+
+[student_t_mixture]
+# 当前先验样本较少，使用单个Student-t分量提高估计稳定性。
+components = 1
+degrees_of_freedom = 4.0
+max_iter = 500
+tolerance = 1.0e-7
+covariance_regularization = 1.0e-4
+# 4条先验、49维直接相位点，采用强收缩避免小样本协方差退化。
+covariance_shrinkage = 0.95
+random_state = 42
+
+[calibration]
+lower_quantile = 0.10
+
+[hierarchical_promp]
+# 不拆分提/插阶段，直接对完整51点单位周期建模。
+population_mean_weighting = "cycle"
+confidence_level = 0.95
+# 仅施加首尾为0、[0,1]有界和单位峰值归一化。
+predictive_samples = 3000
+covariance_regularization = 1.0e-6
+covariance_shrinkage = 0.0
+generated_samples = 30
+random_state = 42
+
+[plot]
+dpi = 220
+font_candidates = [
+  "Microsoft YaHei",
+  "SimHei",
+  "Noto Sans CJK SC",
+  "Arial Unicode MS",
+  "DejaVu Sans",
+]

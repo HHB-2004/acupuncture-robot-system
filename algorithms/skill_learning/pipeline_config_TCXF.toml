@@ -1,0 +1,50 @@
+[project]
+technique_code = "TCXF"
+technique_name = "提插泻法"
+data_root = "dataset/TCXF"
+output_root = "outputs/TCXF"
+
+[data]
+prior_dir = "01prior"
+calibration_dir = "02qualified"
+test_dir = "03test"
+exclude_cross_split_duplicates = false
+
+[representation]
+mode = "direct_points"
+resample_points = 51
+renormalize_amplitude = true
+anchor_endpoints_zero = true
+
+[student_t_mixture]
+components = 1
+degrees_of_freedom = 4.0
+max_iter = 500
+tolerance = 1.0e-7
+covariance_regularization = 1.0e-4
+covariance_shrinkage = 0.95
+random_state = 42
+
+[calibration]
+lower_quantile = 0.10
+
+[hierarchical_promp]
+# 不拆分提/插阶段，直接对完整51点单位周期建模。
+population_mean_weighting = "cycle"
+confidence_level = 0.95
+# 仅施加首尾为0、[0,1]有界和单位峰值归一化。
+predictive_samples = 3000
+covariance_regularization = 1.0e-6
+covariance_shrinkage = 0.0
+generated_samples = 30
+random_state = 42
+
+[plot]
+dpi = 220
+font_candidates = [
+  "Microsoft YaHei",
+  "SimHei",
+  "Noto Sans CJK SC",
+  "Arial Unicode MS",
+  "DejaVu Sans",
+]

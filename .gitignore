@@ -1,0 +1,65 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.user
+*.user.*
+
+# Qt / qmake / CMake / Visual Studio build products
+build*/
+cmake-build*/
+CMakeFiles/
+CMakeCache.txt
+Makefile*
+.qmake.stash
+debug/
+release/
+Debug/
+Release/
+x64/
+bin/
+obj/
+*.sln
+*.vcxproj*
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.exp
+*.tlog
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Runtime data and logs
+logs/
+outputs/
+*.log
+ATI_RAINS_DATA.txt
+
+# Raw data, archives, videos, and external model weights
+dataset/**
+!dataset/README.md
+*.rar
+*.zip
+*.7z
+*.mp4
+*.avi
+*.mov
+*.dat
+*.onnx
+*.pt
+*.pth
+
+# Vendor SDKs and device-specific calibration files
+**/epos/
+**/nidaqmx/
+**/cals/
